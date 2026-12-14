@@ -18,11 +18,11 @@ A 6-degree-of-freedom articulated arm with a cutting tool, modeled from scratch 
 | J1 | Base rotation | 0.30 | 0 | 90° |
 | J2 | Shoulder | 0 | 0.40 | 0° |
 | J3 | Elbow | 0 | 0 | −90° |
-| J4 | Wrist roll | 0.35 | 0 | −90° |
+| J4 | Wrist roll | 0.40 | 0 | −90° |
 | J5 | Wrist pitch | 0 | 0 | 90° |
 | J6 | Tool roll | 0.10 | 0 | 0° |
 
-Base 0.30 m, upper arm 0.40 m, forearm 0.35 m, cutting tool 0.10 m. At zero pose the tool tip is at x = 0.40 m, z = 0.75 m.
+Base 0.30 m, upper arm 0.40 m, forearm 0.35 m plus a 0.05 m wrist yoke (elbow to wrist centre 0.40 m, matching the SolidWorks parts), cutting tool 0.10 m. At zero pose the tool tip is at x = 0.40 m, z = 0.80 m.
 
 ## Run it
 

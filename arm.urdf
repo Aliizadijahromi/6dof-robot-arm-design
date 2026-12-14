@@ -2,7 +2,7 @@
 <!--
   6-DoF wood-cutting robot arm.
   Same sizes and joint directions as the DH table in fk.py:
-  base 0.30 m, upper arm 0.40 m, forearm 0.35 m, cutting tool 0.10 m.
+  base 0.30 m, upper arm 0.40 m, forearm 0.35 m, wrist yoke 0.05 m, cutting tool 0.10 m.
   A "link" is a rigid part of the robot. A "joint" connects two links and can rotate.
 -->
 <robot name="wood_cutting_arm">
@@ -91,7 +91,8 @@
   <joint name="joint5" type="revolute">
     <parent link="link4"/>
     <child link="link5"/>
-    <origin xyz="0 0 0"/>
+    <!-- J5 pitch axis is 50 mm above the top of the forearm (link4 yoke, see link4.SLDPRT) -->
+    <origin xyz="0 0 0.05"/>
     <axis xyz="0 1 0"/>
     <limit lower="-2.0" upper="2.0" effort="10" velocity="2.0"/>
   </joint>

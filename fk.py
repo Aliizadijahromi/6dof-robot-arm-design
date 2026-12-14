@@ -13,7 +13,7 @@ DH_TABLE = [
     (0.30, 0.00,  90),   # J1 base:     base column is 0.30 m tall
     (0.00, 0.40,   0),   # J2 shoulder: upper arm is 0.40 m long
     (0.00, 0.00, -90),   # J3 elbow
-    (0.35, 0.00, -90),   # J4 wrist:    forearm is 0.35 m long
+    (0.40, 0.00, -90),   # J4 wrist:    elbow -> wrist centre = 0.40 m (forearm 0.35 + wrist yoke 0.05)
     (0.00, 0.00,  90),   # J5 wrist
     (0.10, 0.00,   0),   # J6 wrist:    cutting tool is 0.10 m long
 ]
@@ -54,7 +54,7 @@ def show(joint_angles_deg):
 
 
 if __name__ == "__main__":
-    # Test 1: all angles zero. Expected by hand: x = 0.40, y = 0, z = 0.30 + 0.35 + 0.10 = 0.75
+    # Test 1: all angles zero. Expected by hand: x = 0.40, y = 0, z = 0.30 + 0.40 + 0.10 = 0.80
     show([0, 0, 0, 0, 0, 0])
 
     # Test 2: turn only the base (J1) by 90 deg. The robot faces sideways,
@@ -63,5 +63,5 @@ if __name__ == "__main__":
 
     # Test 3: lift the upper arm (J2) by 90 deg so it points straight up.
     # Everything is stacked vertically: z = 0.30 + 0.40 = 0.70 at the elbow,
-    # then the forearm and tool now point backwards (-x) by 0.35 + 0.10 = 0.45.
+    # then the forearm, wrist and tool now point backwards (-x) by 0.40 + 0.10 = 0.50.
     show([0, 90, 0, 0, 0, 0])
