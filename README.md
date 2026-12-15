@@ -13,6 +13,31 @@ A 6-degree-of-freedom articulated arm with a cutting tool, modeled from scratch 
 - **URDF robot model** (`arm.urdf`) with the same dimensions and joint axes as the DH table.
 - **RViz visualization** (`display.launch.py`): the arm in 3D with one slider per joint.
 
+## Mechanical design (SolidWorks)
+
+- **Parts:** base plate, base column, upper arm, forearm, wrist yoke, wrist pitch block and tool holder (`*.SLDPRT`), all modelled in SOLIDWORKS 2026.
+- **Assembly:** `arm_assembly.SLDASM` with concentric/coincident mates for all 6 joints, each free to rotate.
+- **Drawings:** A3 ISO drawings for every part (`*.SLDDRW` + PDF): H7/g6 fits on bores and shafts, ISO 2768-m general tolerances, materials (6061-T6, AISI 4340, carbon steel) and masses in the title block.
+
+### Design calculations (`design_calcs.py`)
+
+Hand calculations for the worst static case (arm stretched out horizontally, 1.5 kg spindle, 50 N cutting force), using the part masses from SolidWorks:
+
+| Check | Result |
+|---|---|
+| J2 shoulder torque (static / with 1.5× dynamic margin) | 89 N·m / 134 N·m |
+| J3 elbow torque (static / with margin) | 38 N·m / 57 N·m |
+| link2 bending stress, safety factor (6061-T6) | 3.0 MPa, SF ≈ 92 |
+| link3 bending stress, safety factor | 1.8 MPa, SF ≈ 152 |
+| Tool tip deflection (links only) | 0.35 mm |
+| D30 joint pins: shear and bore pressure | far below limits |
+
+The links are much stronger than needed, so the next design step is to make them lighter (pockets / hollow sections), which also lowers the motor torque. The results will be checked with an ANSYS static analysis.
+
+```bash
+python3 design_calcs.py
+```
+
 ## Robot design
 
 | Joint | Role | d (m) | a (m) | α |
