@@ -1,74 +1,56 @@
-# 6-DoF Robot Arm in ROS 2
+# 6-DoF Wood-Cutting Robot Arm: Mechanical Design
 
-A 6-degree-of-freedom articulated arm with a cutting tool, modeled from scratch with Denavit–Hartenberg (DH) parameters and visualized in ROS 2.
+Mechanical design of a 6-axis articulated arm that carries a small router spindle for wood cutting: parts, assembly and manufacturing drawings in SOLIDWORKS, with hand calculations used to size the motors and lighten the links.
 
 **Status:** in progress (December 2026 – January 2027)
 
-## What works now
+## What is done
 
-- **Forward kinematics in Python** (`fk.py`): joint angles → position of the tool tip, built from 4×4 homogeneous transforms chained joint by joint.
-- **Inverse kinematics in Python** (`ik.py`): target tool pose → joint angles, solved in closed form by splitting the arm at its spherical wrist (wrist centre position from J1–J3, tool orientation from J4–J6). Returns every solution inside the joint limits (up to 8: shoulder front/back, elbow up/down, wrist flip) and handles the wrist singularity (J5 = 0).
-- **IK tests:** round trip FK → IK → FK on 10 000 random poses inside the joint limits: every pose solved, worst error below 1e-9 mm; out-of-reach targets return no solution.
-- **Hand-checked tests:** three poses whose tool-tip positions can be worked out on paper; the code matches all of them.
-- **URDF robot model** (`arm.urdf`) with the same dimensions and joint axes as the DH table.
-- **RViz visualization** (`display.launch.py`): the arm in 3D with one slider per joint.
+- **7 parts** (`*.SLDPRT`): base plate, base column, upper arm, forearm, wrist yoke, wrist pitch block, tool holder.
+- **Assembly** (`arm_assembly.SLDASM`): concentric and coincident mates for all 6 rotary joints; every joint is free to rotate.
+- **Manufacturing drawings** (`*.SLDDRW` + PDF), A3 ISO, first-angle projection:
+  - H7/g6 fits on the joint bores and shafts, ISO 2768-m general tolerances.
+  - Materials: aluminium 6061-T6 links, AISI 4340 tool holder, carbon steel base plate. Part masses in the title block.
+  - Section view A-A of the lightened upper arm (I-section).
+- **Design calculations** (`design_calcs.py`): joint torques, link bending stress and safety factor, tool-tip deflection, pin shear and bore bearing pressure.
+- **Mass reduction of the two main links**, checked by calculation:
+  - Upper arm (link2): two side pockets, 30 × 260 mm and 20 mm deep. The section becomes an I-beam with a 10 mm web.
+  - Forearm (link3): Ø40 × 290 mm bore, which also serves as a cable channel.
 
-## Mechanical design (SolidWorks)
+## Results (worst case: arm horizontal, 1.5 kg spindle, 50 N cutting force)
 
-- **Parts:** base plate, base column, upper arm, forearm, wrist yoke, wrist pitch block and tool holder (`*.SLDPRT`), all modelled in SOLIDWORKS 2026.
-- **Assembly:** `arm_assembly.SLDASM` with concentric/coincident mates for all 6 joints, each free to rotate.
-- **Drawings:** A3 ISO drawings for every part (`*.SLDDRW` + PDF): H7/g6 fits on bores and shafts, ISO 2768-m general tolerances, materials (6061-T6, AISI 4340, carbon steel) and masses in the title block.
+| | Original | Lightened | Change |
+|---|---|---|---|
+| link2 + link3 mass | 8.20 kg | 6.39 kg | −22 % |
+| J2 shoulder torque (static) | 89.2 N·m | 81.7 N·m | −8 % |
+| J3 elbow torque (static) | 38.2 N·m | 36.3 N·m | −5 % |
+| link2 safety factor (yield) | 86 | 94 | — |
+| link3 safety factor (yield) | 153 | 129 | — |
+| Tool-tip deflection (links only) | 0.37 mm | 0.39 mm | +6 % |
 
-### Design calculations (`design_calcs.py`)
+The lightened design keeps a safety factor ≥ 3 and a tool-tip deflection ≤ 0.5 mm. With a 1.5× dynamic margin, the motor + gearbox requirement is **J2 ≥ 123 N·m** and **J3 ≥ 54 N·m**.
 
-Hand calculations for the worst static case (arm stretched out horizontally, 1.5 kg spindle, 50 N cutting force), using the part masses from SolidWorks:
-
-| Check | Result |
-|---|---|
-| J2 shoulder torque (static / with 1.5× dynamic margin) | 89 N·m / 134 N·m |
-| J3 elbow torque (static / with margin) | 38 N·m / 57 N·m |
-| link2 bending stress, safety factor (6061-T6) | 3.0 MPa, SF ≈ 92 |
-| link3 bending stress, safety factor | 1.8 MPa, SF ≈ 152 |
-| Tool tip deflection (links only) | 0.35 mm |
-| D30 joint pins: shear and bore pressure | far below limits |
-
-The links are much stronger than needed, so the next design step is to make them lighter (pockets / hollow sections), which also lowers the motor torque. The results will be checked with an ANSYS static analysis.
+Masses and centres of gravity come from SOLIDWORKS Mass Properties. The spindle mass and the cutting force are assumptions, to be updated once the spindle is chosen.
 
 ```bash
 python3 design_calcs.py
 ```
 
-## Robot design
+## Arm geometry
 
-| Joint | Role | d (m) | a (m) | α |
-|---|---|---|---|---|
-| J1 | Base rotation | 0.30 | 0 | 90° |
-| J2 | Shoulder | 0 | 0.40 | 0° |
-| J3 | Elbow | 0 | 0 | −90° |
-| J4 | Wrist roll | 0.40 | 0 | −90° |
-| J5 | Wrist pitch | 0 | 0 | 90° |
-| J6 | Tool roll | 0.10 | 0 | 0° |
+| Joint | Role | Link length |
+|---|---|---|
+| J1 | Base rotation | base column: J2 axis 0.30 m above the floor |
+| J2 | Shoulder | upper arm 0.40 m (centre to centre) |
+| J3 | Elbow | forearm 0.35 m + wrist yoke 0.05 m |
+| J4 | Wrist roll | — |
+| J5 | Wrist pitch | — |
+| J6 | Tool roll | tool holder 0.10 m |
 
-Base 0.30 m, upper arm 0.40 m, forearm 0.35 m plus a 0.05 m wrist yoke (elbow to wrist centre 0.40 m, matching the SolidWorks parts), cutting tool 0.10 m. At zero pose the tool tip is at x = 0.40 m, z = 0.80 m.
-
-## Run it
-
-Tested on Ubuntu 24.04 (WSL2) with ROS 2 Jazzy.
-
-```bash
-# Forward kinematics tests
-python3 fk.py
-
-# Inverse kinematics tests
-python3 ik.py
-
-# 3D view with joint sliders
-sudo apt install -y ros-jazzy-joint-state-publisher-gui
-ros2 launch display.launch.py
-```
+`fk.py` computes the tool-tip position from the joint angles (Denavit–Hartenberg). It was used to check that the CAD link lengths reach the planned workspace.
 
 ## Next steps
 
-- [x] Inverse kinematics (target pose → joint angles)
-- [ ] Hand-gesture teleoperation with a webcam (MediaPipe + OpenCV)
-- [ ] Demo video
+- [ ] ANSYS Static Structural check of link2 against the hand calculation (including the stress concentration at the pocket ends)
+- [ ] Choose motors and gearboxes for J2/J3 from the torque requirement, and model the J2 shaft and bearings
+- [ ] Bill of materials and exploded view of the assembly
