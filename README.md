@@ -13,6 +13,7 @@ Mechanical design of a 6-axis articulated arm that carries a small router spindl
   - Materials: aluminium 6061-T6 links, AISI 4340 tool holder, carbon steel base plate. Part masses in the title block.
   - Section view A-A of the lightened upper arm (I-section).
 - **Design calculations** (`design_calcs.py`): joint torques, link bending stress and safety factor, tool-tip deflection, pin shear and bore bearing pressure.
+- **FEA verification of link2** (`fea/`): the bending stress and deflection agree with the hand calculation within about 3 %. Peak von Mises is 3.8 MPa at the hub-to-bar transition, giving a safety factor of 72. The ANSYS set-up for the same case is in `ansys/`.
 - **Mass reduction of the two main links**, checked by calculation:
   - Upper arm (link2): two side pockets, 30 × 260 mm and 20 mm deep. The section becomes an I-beam with a 10 mm web.
   - Forearm (link3): Ø40 × 290 mm bore, which also serves as a cable channel.
@@ -36,6 +37,8 @@ Masses and centres of gravity come from SOLIDWORKS Mass Properties. The spindle 
 python3 design_calcs.py
 ```
 
+![link2 FEA vs hand calculation](fea/link2_fea_vs_hand.png)
+
 ## Arm geometry
 
 | Joint | Role | Link length |
@@ -51,6 +54,7 @@ python3 design_calcs.py
 
 ## Next steps
 
-- [ ] ANSYS Static Structural check of link2 against the hand calculation (including the stress concentration at the pocket ends)
+- [x] FEA check of link2 against the hand calculation (`fea/`)
+- [ ] Repeat the link2 check in ANSYS Static Structural (`ansys/README.md`)
 - [ ] Choose motors and gearboxes for J2/J3 from the torque requirement, and model the J2 shaft and bearings
 - [ ] Bill of materials and exploded view of the assembly

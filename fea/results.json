@@ -1,0 +1,19 @@
+{
+  "elements": 45003,
+  "dofs": 289704,
+  "tip_sag_mm": 0.09168557413508234,
+  "max_von_mises_MPa": 3.831526271101504,
+  "max_von_mises_at_mm": [
+    17.7,
+    36.4,
+    29.7
+  ],
+  "max_von_mises_incl_support_MPa": 3.831526271101504,
+  "flange_bending_stress_MPa": {
+    "70 mm": 2.9971428799554873,
+    "100 mm": 2.723866145733996,
+    "200 mm": 2.326835667765125,
+    "300 mm": 1.8412643123771455
+  },
+  "safety_factor_yield": 71.77296475144402
+}
