@@ -7,6 +7,8 @@ A 6-degree-of-freedom articulated arm with a cutting tool, modeled from scratch 
 ## What works now
 
 - **Forward kinematics in Python** (`fk.py`): joint angles → position of the tool tip, built from 4×4 homogeneous transforms chained joint by joint.
+- **Inverse kinematics in Python** (`ik.py`): target tool pose → joint angles, solved in closed form by splitting the arm at its spherical wrist (wrist centre position from J1–J3, tool orientation from J4–J6). Returns every solution inside the joint limits (up to 8: shoulder front/back, elbow up/down, wrist flip) and handles the wrist singularity (J5 = 0).
+- **IK tests:** round trip FK → IK → FK on 10 000 random poses inside the joint limits: every pose solved, worst error below 1e-9 mm; out-of-reach targets return no solution.
 - **Hand-checked tests:** three poses whose tool-tip positions can be worked out on paper; the code matches all of them.
 - **URDF robot model** (`arm.urdf`) with the same dimensions and joint axes as the DH table.
 - **RViz visualization** (`display.launch.py`): the arm in 3D with one slider per joint.
@@ -32,6 +34,9 @@ Tested on Ubuntu 24.04 (WSL2) with ROS 2 Jazzy.
 # Forward kinematics tests
 python3 fk.py
 
+# Inverse kinematics tests
+python3 ik.py
+
 # 3D view with joint sliders
 sudo apt install -y ros-jazzy-joint-state-publisher-gui
 ros2 launch display.launch.py
@@ -39,6 +44,6 @@ ros2 launch display.launch.py
 
 ## Next steps
 
-- [ ] Inverse kinematics (target position → joint angles)
+- [x] Inverse kinematics (target pose → joint angles)
 - [ ] Hand-gesture teleoperation with a webcam (MediaPipe + OpenCV)
 - [ ] Demo video
