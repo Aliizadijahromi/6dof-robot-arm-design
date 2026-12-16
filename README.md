@@ -10,7 +10,7 @@ Mechanical design of a 6-axis articulated arm that carries a small router spindl
 
 Video (MP4): [`media/arm_turntable.mp4`](media/arm_turntable.mp4) · Assembly drawing with BOM: [`arm_assembly.pdf`](arm_assembly.pdf)
 
-**Status:** in progress (December 2026 – January 2027)
+**Status:** design phase complete (December 2026)
 
 ## What is done
 
@@ -69,11 +69,8 @@ python3 actuator_selection.py
 
 `fk.py` computes the tool-tip position from the joint angles (Denavit–Hartenberg). It was used to check that the CAD link lengths reach the planned workspace.
 
-## Next steps
+## Possible extensions
 
-- [x] FEA check of link2 against the hand calculation (`fea/`)
-- [ ] Repeat the link2 check in ANSYS Static Structural (`ansys/README.md`)
-- [x] Choose motors and gearboxes from the torque requirement (`actuator_selection.py`) and add the J2/J3 drive units to the assembly
-- [x] Assembly drawing with bill of materials
-- [ ] Model the J2 shaft, bearings and belt pulleys in detail
-- [ ] Exploded view of the assembly
+- Repeat the link2 check in ANSYS Static Structural (set-up in `ansys/README.md`)
+- Detailed models of the J2 shaft, bearings and belt pulleys
+- Exploded view of the assembly
