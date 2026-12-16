@@ -28,6 +28,12 @@ Video (MP4): [`media/arm_turntable.mp4`](media/arm_turntable.mp4) · Assembly dr
   - Upper arm (link2): two side pockets, 30 × 260 mm and 20 mm deep. The section becomes an I-beam with a 10 mm web.
   - Forearm (link3): Ø40 × 290 mm bore, which also serves as a cable channel.
 
+## Parts
+
+![All parts](media/parts_overview.png)
+
+Individual part images are in [`media/parts/`](media/parts/).
+
 ## Results (worst case: arm horizontal, 1.5 kg spindle, 50 N cutting force)
 
 | | Original | Lightened | Change |
