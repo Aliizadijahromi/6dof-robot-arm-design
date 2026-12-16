@@ -1,6 +1,8 @@
-__pycache__/
-*.pyc
 
 # SOLIDWORKS lock/temp files and local helper scripts
-~$*
+*.avi
+*.pyc
+__pycache__/
 _macros/
+_to_delete/
+~$*
